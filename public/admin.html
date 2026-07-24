@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SFE — Administration</title>
+<link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin">
+
+<div id="login-view" class="admin-login" style="display:none;">
+  <form id="login-form">
+    <h1>Espace admin</h1>
+    <p>Connectez-vous pour gérer la boutique SFE.</p>
+    <div class="a-field">
+      <label>Identifiant</label>
+      <input type="text" name="username" required autofocus />
+    </div>
+    <div class="a-field">
+      <label>Mot de passe</label>
+      <input type="password" name="password" required />
+    </div>
+    <button type="submit" class="a-btn ochre">Se connecter</button>
+    <div class="a-error" id="login-error"></div>
+  </form>
+</div>
+
+<div id="app-view" class="admin-shell" style="display:none;">
+  <aside class="admin-sidebar">
+    <div class="brand">SF<span>E</span> · Admin</div>
+    <nav>
+      <a href="#" data-view="dashboard">Tableau de bord</a>
+      <a href="#" data-view="products" class="active">Produits</a>
+      <a href="#" data-view="orders">Commandes</a>
+      <a href="#" data-view="categories">Catégories</a>
+      <a href="/" target="_blank">Voir la boutique ↗</a>
+    </nav>
+    <div class="logout">
+      <button id="logout-btn">Se déconnecter</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <section id="view-dashboard" style="display:none;">
+      <h1>Tableau de bord</h1>
+      <p class="admin-sub">Vue d'ensemble des ventes, commandes et produits les plus vendus.</p>
+
+      <div class="stat-grid" id="stat-grid"></div>
+
+      <div class="dash-columns">
+        <div class="dash-card">
+          <h3>Produits les plus vendus</h3>
+          <table class="a-table" id="top-products-table">
+            <thead><tr><th>Produit</th><th>Qté vendue</th><th>Revenu</th></tr></thead>
+            <tbody id="top-products-tbody"></tbody>
+          </table>
+        </div>
+        <div class="dash-card">
+          <h3>Commandes récentes</h3>
+          <table class="a-table" id="recent-orders-table">
+            <thead><tr><th>#</th><th>Client</th><th>Total</th><th>Statut</th></tr></thead>
+            <tbody id="recent-orders-tbody"></tbody>
+          </table>
+        </div>
+        <div class="dash-card">
+          <h3>Stock faible</h3>
+          <table class="a-table" id="low-stock-table">
+            <thead><tr><th>Produit</th><th>Stock</th></tr></thead>
+            <tbody id="low-stock-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-products">
+      <h1>Produits</h1>
+      <p class="admin-sub">Ajoutez, modifiez ou retirez des articles du catalogue. Utilisez les flèches ▲▼ pour choisir quel produit apparaît en premier sur le site.</p>
+      <div class="admin-toolbar">
+        <input type="text" id="product-search" placeholder="Chercher un produit…" />
+        <button class="a-btn ochre" id="add-product-btn">+ Nouveau produit</button>
+      </div>
+      <table class="a-table">
+        <thead>
+          <tr><th>Position</th><th></th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th></th></tr>
+        </thead>
+        <tbody id="products-tbody"></tbody>
+      </table>
+    </section>
+
+    <section id="view-orders" style="display:none;">
+      <h1>Commandes</h1>
+      <p class="admin-sub">Suivez les commandes passées en paiement à la livraison.</p>
+      <table class="a-table">
+        <thead>
+          <tr><th>#</th><th>Client</th><th>Téléphone</th><th>Adresse</th><th>Total</th><th>Statut</th><th>Documents</th><th></th></tr>
+        </thead>
+        <tbody id="orders-tbody"></tbody>
+      </table>
+    </section>
+
+    <section id="view-categories" style="display:none;">
+      <h1>Catégories</h1>
+      <p class="admin-sub">Organisez votre catalogue par catégories.</p>
+      <div class="admin-toolbar">
+        <input type="text" id="new-category-input" placeholder="Nom de la nouvelle catégorie" />
+        <button class="a-btn ochre" id="add-category-btn">+ Ajouter</button>
+      </div>
+      <table class="a-table">
+        <thead><tr><th>Nom</th><th>Slug</th><th></th></tr></thead>
+        <tbody id="categories-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

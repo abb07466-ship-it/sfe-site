@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SFE — Détail produit</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">SF<span>E</span></a>
+    <nav class="main-nav">
+      <a href="/">Accueil</a>
+      <a href="/index.html#catalogue">Catalogue</a>
+      <a href="/cart.html">Panier</a>
+    <a href="/account.html">Mon compte</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/cart.html" class="cart-pill">Panier (<span id="cart-count">0</span>)</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="product-detail" id="product-detail">
+    <div class="empty-state">Chargement…</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  SFE — Vestiaire essentiel · Paiement à la livraison partout en Tunisie · <a href="/admin.html">Espace admin</a>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/cart-store.js"></script>
+<script src="/js/product.js"></script>
+</body>
+</html>

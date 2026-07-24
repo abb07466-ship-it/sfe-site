@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SFE — Vestiaire essentiel</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">SF<span>E</span></a>
+    <nav class="main-nav">
+      <a href="/" class="active">Accueil</a>
+      <a href="/index.html#catalogue">Catalogue</a>
+      <a href="/cart.html">Panier</a>
+    <a href="/account.html">Mon compte</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/cart.html" class="cart-pill">Panier (<span id="cart-count">0</span>)</a>
+    </div>
+  </div>
+</header>
+
+<div class="seam-marquee">
+  <span>SFE — NOUVELLE COLLECTION — COUPES NETTES, MATIÈRES SOLIDES — SFE — NOUVELLE COLLECTION — COUPES NETTES, MATIÈRES SOLIDES —</span>
+</div>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Collection en cours</div>
+    <h1>Des pièces qui <em>tiennent</em><br/>la ligne.</h1>
+    <p>Chemises, essentiels et pièces d'hiver pensés pour durer. Livraison partout en Tunisie, paiement à la réception.</p>
+    <a href="#catalogue" class="btn">Voir le catalogue</a>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=900" alt="Collection SFE" />
+    <div class="hero-tag">Fait pour durer</div>
+  </div>
+</section>
+
+<hr class="seam" />
+
+<main class="container" id="catalogue">
+  <section class="section">
+    <div class="section-head">
+      <h2>Catalogue</h2>
+      <span class="num" id="result-count">— articles</span>
+    </div>
+    <div class="layout-with-filters">
+      <aside class="filters">
+        <h3>Catégories</h3>
+        <ul id="category-list">
+          <li><a href="#" data-slug="" class="active">Toutes</a></li>
+        </ul>
+        <h3>Recherche</h3>
+        <input type="text" id="search-input" placeholder="Chercher un article…"
+          style="width:100%;padding:9px 10px;border:1px solid var(--ink);background:var(--bone-soft);font-family:var(--body);border-radius:2px;" />
+      </aside>
+      <div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" style="display:none;">Aucun article ne correspond à votre recherche.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  SFE — Vestiaire essentiel · Paiement à la livraison partout en Tunisie · <a href="/admin.html">Espace admin</a>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/cart-store.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

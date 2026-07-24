@@ -1,0 +1,17 @@
+{
+  "name": "sfe-shop",
+  "version": "1.0.0",
+  "description": "SFE - site e-commerce (catalogue, panier, commande à la livraison, admin panel)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node server/seed.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "cookie-session": "^2.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

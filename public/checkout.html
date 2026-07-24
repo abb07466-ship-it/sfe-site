@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SFE — Commande</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">SF<span>E</span></a>
+    <nav class="main-nav">
+      <a href="/">Accueil</a>
+      <a href="/index.html#catalogue">Catalogue</a>
+      <a href="/cart.html">Panier</a>
+    <a href="/account.html">Mon compte</a>
+    </nav>
+    <div class="header-actions">
+      <a href="/cart.html" class="cart-pill">Panier (<span id="cart-count">0</span>)</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="checkout-grid">
+    <div>
+      <h1 style="font-family:var(--display);font-size:32px;margin-bottom:24px;">Vos informations de livraison</h1>
+      <form id="checkout-form">
+        <div class="form-field">
+          <label>Nom et prénom</label>
+          <input type="text" name="customer_name" required />
+        </div>
+        <div class="form-field">
+          <label>Téléphone</label>
+          <input type="tel" name="phone" required />
+        </div>
+        <div class="form-field">
+          <label>Adresse</label>
+          <input type="text" name="address" required />
+        </div>
+        <div class="form-field">
+          <label>Ville</label>
+          <input type="text" name="city" />
+        </div>
+        <div class="form-field">
+          <label>Notes (optionnel)</label>
+          <textarea name="notes" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-ochre" id="submit-btn">Confirmer la commande</button>
+      </form>
+    </div>
+    <aside class="order-summary">
+      <h3>Récapitulatif</h3>
+      <div id="summary-lines"></div>
+      <div class="line total"><span>Total</span><span id="summary-total">0.00 DT</span></div>
+      <div class="cod-note">Paiement à la livraison. Vous payez en espèces à la réception de votre colis.</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  SFE — Vestiaire essentiel · Paiement à la livraison partout en Tunisie · <a href="/admin.html">Espace admin</a>
+</footer>
+
+<script src="/js/api.js"></script>
+<script src="/js/cart-store.js"></script>
+<script src="/js/checkout.js"></script>
+</body>
+</html>
